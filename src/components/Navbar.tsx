@@ -35,14 +35,14 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1 lg:px-8">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 lg:px-8">
         <Link href="/" className="flex flex-row items-center gap-2.5 group">
           <Image
-            src="/logo.png"
+            src="/logo.svg"
             alt="AiveroTech"
             width={40}
             height={40}
-            className="rounded-lg w-20 h-20 object-contain  "
+            className="w-11 h-11 object-contain"
             priority
           />
           <span className="text-lg font-semibold tracking-tight leading-none ">

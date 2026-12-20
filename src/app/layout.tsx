@@ -66,14 +66,14 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/logo.png",
-        width: 1200,
-        height: 630,
+        width: 512,
+        height: 512,
         alt: "AiveroTech — AI-First Technology Partner",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "AiveroTech — AI-First Technology Partner",
     description:
       "We design, build, automate, and scale digital products for startups and enterprises.",
