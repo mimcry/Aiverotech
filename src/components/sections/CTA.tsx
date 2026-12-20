@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Send, CheckCircle, Loader2, AlertCircle, X, Mail } from "lucide-react";
+import { ArrowRight, Send, CheckCircle, Loader2, AlertCircle, X, Mail, MessageCircle } from "lucide-react";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -120,18 +120,37 @@ export default function CTA() {
                 Get Started
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight mb-6">
-                Let&apos;s build something
+                What could you
                 <br />
-                <span className="text-gradient">powerful together</span>
+                <span className="text-gradient">automate this month?</span>
               </h2>
               <p className="text-lg text-muted leading-relaxed mb-8 max-w-md">
-                Ready to transform your business with technology? Tell us about
-                your project and we&apos;ll get back to you within 24 hours.
+                Book a free call. We&apos;ll map one workflow AI can take off your
+                plate, and get back to you within 24 hours.
               </p>
+
+              <div className="flex flex-wrap gap-3 mb-8">
+                <a
+                  href="https://wa.me/9779860428022"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-[#0b1f12] hover:opacity-90 transition-opacity"
+                >
+                  <MessageCircle size={16} aria-hidden="true" />
+                  WhatsApp +977 9860428022
+                </a>
+                <a
+                  href="mailto:salongautam4@gmail.com"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white hover:bg-white/5 transition-colors"
+                >
+                  <Mail size={16} aria-hidden="true" />
+                  salongautam4@gmail.com
+                </a>
+              </div>
 
               <div className="space-y-4">
                 {[
-                  "Free project consultation",
+                  "Free automation consultation",
                   "Detailed technical proposal",
                   "Transparent pricing — no hidden fees",
                 ].map((item) => (

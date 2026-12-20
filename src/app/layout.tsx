@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -11,16 +11,22 @@ const inter = Inter({
   display: "swap",
 });
 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+
 const siteUrl = "https://aiverotech.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "AiveroTech — AI-First Technology Partner | Nepal",
+    default: "AiveroTech — AI Agents & Automation Studio",
     template: "%s | AiveroTech",
   },
   description:
-    "AiveroTech is an AI-first technology company based in Kathmandu, Nepal. We design, build, automate, and scale digital products — web platforms, mobile apps, AI systems, and cloud infrastructure.",
+    "AiveroTech is a software & AI studio. We build AI chatbots, AI phone receptionists, AI agents and n8n automations that run your business on autopilot, plus the websites and apps they power.",
   keywords: [
     "best IT company in Nepal",
     "best AI company Nepal",
@@ -121,7 +127,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} antialiased`}>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}>
       <head>
         <script
           type="application/ld+json"
