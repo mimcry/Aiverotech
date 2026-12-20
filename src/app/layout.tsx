@@ -113,11 +113,6 @@ const jsonLd = {
     addressLocality: "Kathmandu",
     addressCountry: "NP",
   },
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+977-9860428022",
-    contactType: "customer service",
-  },
   sameAs: [],
 };
 

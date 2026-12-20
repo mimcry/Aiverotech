@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Globe, Link2, GitBranch, MapPin, Phone } from "lucide-react";
+import { Globe, Link2, GitBranch, MapPin } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
 const footerLinks = {
   Services: [
@@ -15,7 +16,6 @@ const footerLinks = {
   ],
   Resources: [
     { name: "WhatsApp", href: "https://wa.me/9779860428022" },
-    { name: "Email", href: "mailto:salongautam4@gmail.com" },
   ],
 };
 
@@ -52,12 +52,6 @@ export default function Footer() {
                 <MapPin size={14} className="text-primary" />
                 <span>Kathmandu, Nepal</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Phone size={14} className="text-primary" />
-                <a href="tel:+9779860428022" className="hover:text-white transition-colors">
-                  +977 9860428022
-                </a>
-              </div>
             </div>
           </div>
 
@@ -87,6 +81,15 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} AiveroTech. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
+            <a
+              href="https://wa.me/9779860428022"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              className="text-muted hover:text-[#25D366] transition-colors duration-300"
+            >
+              <WhatsAppIcon size={18} />
+            </a>
             {socials.map((social) => (
               <a
                 key={social.label}
