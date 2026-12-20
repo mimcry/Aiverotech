@@ -3,35 +3,31 @@ import { Globe, Link2, GitBranch, MapPin, Phone } from "lucide-react";
 
 const footerLinks = {
   Services: [
-    { name: "Web Platforms", href: "#services" },
-    { name: "Mobile Apps", href: "#services" },
-    { name: "AI Systems", href: "#services" },
-    { name: "Automation", href: "#services" },
-    { name: "Cloud & DevOps", href: "#services" },
+    { name: "AI Chatbots & Agents", href: "#services" },
+    { name: "AI Phone Receptionists", href: "#services" },
+    { name: "n8n Automation", href: "#automation" },
+    { name: "Web & Mobile Apps", href: "#services" },
   ],
   Company: [
-    { name: "About Us", href: "#why" },
     { name: "Our Work", href: "#work" },
     { name: "Process", href: "#process" },
-    { name: "Careers", href: "#" },
+    { name: "Contact", href: "#contact" },
   ],
   Resources: [
-    { name: "Blog", href: "#" },
-    { name: "Case Studies", href: "#work" },
-    { name: "Tech Stack", href: "#technology" },
-    { name: "Contact", href: "#contact" },
+    { name: "WhatsApp", href: "https://wa.me/9779860428022" },
+    { name: "Email", href: "mailto:salongautam4@gmail.com" },
   ],
 };
 
 const socials = [
-  { icon: Globe, href: "#", label: "Twitter" },
-  { icon: Link2, href: "#", label: "LinkedIn" },
-  { icon: GitBranch, href: "#", label: "GitHub" },
+  { icon: Link2, href: "https://www.linkedin.com/in/salon-gautam-3633b1248/", label: "LinkedIn" },
+  { icon: Globe, href: "https://www.facebook.com/saalon.gautam", label: "Facebook" },
+  { icon: GitBranch, href: "https://github.com/mimcry", label: "GitHub" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/6 bg-black">
+    <footer className="border-t border-white/6 bg-background">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
           <div className="col-span-2 lg:col-span-2">
@@ -48,8 +44,8 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm text-muted max-w-xs leading-relaxed mb-6">
-              AI-first technology partner helping businesses design, build,
-              automate, and scale digital products for the global market.
+              Software &amp; AI studio building AI agents, AI receptionists and
+              n8n automations that run your business on autopilot.
             </p>
             <div className="space-y-2 text-sm text-muted">
               <div className="flex items-center gap-2">

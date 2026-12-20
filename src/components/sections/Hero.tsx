@@ -1,179 +1,99 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { ArrowRight, Check, FileText, Cpu, Database, MessageCircle } from "lucide-react";
 
-function ParticleGrid() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let animationId: number;
-    const particles: {
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      size: number;
-      opacity: number;
-    }[] = [];
-
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resize();
-    window.addEventListener("resize", resize);
-
-    for (let i = 0; i < 80; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.3,
-        vy: (Math.random() - 0.5) * 0.3,
-        size: Math.random() * 2 + 0.5,
-        opacity: Math.random() * 0.5 + 0.1,
-      });
-    }
-
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      particles.forEach((p, i) => {
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(99, 102, 241, ${p.opacity})`;
-        ctx.fill();
-
-        particles.forEach((p2, j) => {
-          if (i >= j) return;
-          const dx = p.x - p2.x;
-          const dy = p.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 150) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(99, 102, 241, ${0.06 * (1 - dist / 150)})`;
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-          }
-        });
-      });
-
-      animationId = requestAnimationFrame(animate);
-    };
-
-    animate();
-
-    return () => {
-      cancelAnimationFrame(animationId);
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 z-0"
-      style={{ pointerEvents: "none" }}
-    />
-  );
-}
+const flow = [
+  { icon: FileText, title: "Website form submitted", sub: "Trigger · webhook" },
+  { icon: Cpu, title: "AI agent qualifies the lead", sub: "Claude · scores intent", ai: true },
+  { icon: Database, title: "Saved to your CRM", sub: "Contact + deal created" },
+  { icon: MessageCircle, title: "WhatsApp reply sent", sub: "Personal message in 30 sec" },
+];
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <ParticleGrid />
+    <section id="top" className="relative overflow-hidden bg-dot-grid">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-48 -right-32 h-160 w-160 rounded-full bg-accent opacity-30 blur-[120px]"
+      />
 
-      <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent" />
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[128px] animate-pulse-glow" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-[128px] animate-pulse-glow" />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-32 pb-20 lg:px-8 text-center">
+      <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-14 px-6 pt-36 pb-24 lg:flex-row lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="flex-[1.4] min-w-0"
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full glass text-sm text-muted"
-          >
-            <Sparkles size={14} className="text-primary-light" />
-            <span>AI-Powered Development Partner</span>
-          </motion.div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/4 px-4 py-2 text-sm text-slate-200">
+            <span className="h-2 w-2 rounded-full bg-primary-light animate-blink" />
+            Software &amp; AI studio
+          </span>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] max-w-5xl mx-auto">
-            Engineering the Future
-            <br />
-            <span className="text-gradient">with AI &amp; Scalable</span>
-            <br />
-            Systems
+          <h1 className="mt-7 text-4xl font-bold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-7xl">
+            AI agents and automations that{" "}
+            <span className="text-primary-light">run your business on autopilot</span>
           </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="mt-8 text-lg sm:text-xl text-muted max-w-2xl mx-auto leading-relaxed"
-          >
-            We design, build, automate, and scale digital products for startups
-            and enterprises — from concept to global deployment.
-          </motion.p>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-300">
+            We build AI chatbots, AI phone receptionists, AI agents and n8n workflows that answer
+            customers, follow up on leads and move data between your apps, plus the websites
+            and mobile apps they power.
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.6 }}
-            className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
+          <div className="mt-9 flex flex-wrap gap-3">
             <a
               href="#contact"
-              className="group relative inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-8 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:shadow-xl hover:shadow-primary/25 hover:scale-[1.02]"
+              className="group animate-ring inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent"
             >
-              Start a Project
-              <ArrowRight
-                size={16}
-                className="transition-transform group-hover:translate-x-1"
-              />
+              Automate My Business
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </a>
             <a
-              href="#work"
-              className="inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-medium text-white border border-white/10 hover:border-white/20 hover:bg-white/[0.03] transition-all duration-300"
+              href="#automation"
+              className="inline-flex items-center rounded-full border border-white/25 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-white/5"
             >
-              Explore Work
+              See an Automation Run
             </a>
-          </motion.div>
+          </div>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 1 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
+          className="w-full flex-1 min-w-0 max-w-md"
         >
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="w-6 h-10 rounded-full border-2 border-white/20 flex justify-center pt-2"
-          >
-            <div className="w-1 h-2 rounded-full bg-white/40" />
-          </motion.div>
+          <div className="animate-float rounded-2xl border border-white/10 bg-surface/85 p-5 shadow-[0_30px_80px_rgba(0,0,0,0.35)] backdrop-blur">
+            <div className="flex items-center justify-between pb-4">
+              <span className="font-mono text-[13px] text-slate-300">workflow: new-lead.n8n</span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-green-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-green-400 animate-blink" />
+                Running
+              </span>
+            </div>
+            {flow.map((n, i) => (
+              <div key={n.title} className="flex flex-col">
+                <div className="flex items-center gap-3.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-3">
+                  <div
+                    className={`flex h-9.5 w-9.5 flex-none items-center justify-center rounded-lg ${
+                      n.ai ? "bg-primary text-white" : "bg-orange-100 text-primary"
+                    }`}
+                  >
+                    <n.icon size={20} aria-hidden="true" />
+                  </div>
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <span className="text-sm font-semibold text-white">{n.title}</span>
+                    <span className="text-xs text-slate-400">{n.sub}</span>
+                  </div>
+                  <Check size={18} className="text-green-400" aria-hidden="true" />
+                </div>
+                {i < flow.length - 1 && (
+                  <div className="flow-v ml-8 h-5.5 w-0.5 text-primary-light" aria-hidden="true" />
+                )}
+              </div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </section>

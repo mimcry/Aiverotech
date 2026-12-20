@@ -7,11 +7,11 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { name: "Services", href: "#services" },
+  { name: "AI Services", href: "#services" },
+  { name: "Automation", href: "#automation" },
   { name: "Work", href: "#work" },
-  { name: "Technology", href: "#technology" },
-  { name: "About", href: "#why" },
   { name: "Process", href: "#process" },
+  { name: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
@@ -31,7 +31,7 @@ export default function Navbar() {
       transition={{ duration: 0.6, ease: "easeOut" }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-black/60 backdrop-blur-xl border-b border-white/6"
+          ? "bg-background/80 backdrop-blur-xl border-b border-white/6"
           : "bg-transparent"
       }`}
     >
@@ -68,7 +68,7 @@ export default function Navbar() {
             href="#contact"
             className="relative inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primary to-accent px-5 py-2 text-sm font-medium text-white transition-all duration-300 hover:shadow-lg hover:shadow-primary/25"
           >
-            Start a Project
+            Book a Free Call
           </a>
         </div>
 
@@ -87,7 +87,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-black/90 backdrop-blur-xl border-b border-white/6"
+            className="md:hidden bg-background/95 backdrop-blur-xl border-b border-white/6"
           >
             <div className="px-6 py-6 space-y-4">
               {navLinks.map((link) => (
@@ -105,7 +105,7 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="block w-full text-center rounded-full bg-linear-to-r from-primary to-accent px-5 py-3 text-sm font-medium text-white"
               >
-                Start a Project
+                Book a Free Call
               </a>
             </div>
           </motion.div>
