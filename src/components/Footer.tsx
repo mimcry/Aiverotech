@@ -31,13 +31,13 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
           <div className="col-span-2 lg:col-span-2">
-            <div className="flex flex-row items-center ">
+            <div className="flex flex-row items-center gap-2.5 mb-5">
               <Image
-                src="/logo.png"
+                src="/logo.svg"
                 alt="AiveroTech"
                 width={40}
                 height={40}
-                className="rounded-lg w-20 h-20 object-contain"
+                className="w-11 h-11 object-contain"
               />
               <span className="text-lg font-semibold tracking-tight leading-none">
                 Aivero<span className="bg-linear-to-r from-primary to-accent bg-clip-text text-transparent">Tech</span>
