@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Send, CheckCircle, Loader2, AlertCircle, X, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, Send, CheckCircle, Loader2, AlertCircle, X, Mail } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -129,24 +130,16 @@ export default function CTA() {
                 plate, and get back to you within 24 hours.
               </p>
 
-              <div className="flex flex-wrap gap-3 mb-8">
-                <a
-                  href="https://wa.me/9779860428022"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-[#0b1f12] hover:opacity-90 transition-opacity"
-                >
-                  <MessageCircle size={16} aria-hidden="true" />
-                  WhatsApp +977 9860428022
-                </a>
-                <a
-                  href="mailto:salongautam4@gmail.com"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white hover:bg-white/5 transition-colors"
-                >
-                  <Mail size={16} aria-hidden="true" />
-                  salongautam4@gmail.com
-                </a>
-              </div>
+              <a
+                href="https://wa.me/9779860428022"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat with us on WhatsApp"
+                title="Chat with us on WhatsApp"
+                className="animate-ring mb-8 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform hover:scale-105"
+              >
+                <WhatsAppIcon size={34} />
+              </a>
 
               <div className="space-y-4">
                 {[
