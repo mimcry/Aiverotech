@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { siteDescription, siteUrl } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -16,37 +17,16 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-const siteUrl = "https://aiverotech.com";
+const title = "AiveroTech | AI Agents & Automation Studio";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "AiveroTech — AI Agents & Automation Studio",
+    default: title,
     template: "%s | AiveroTech",
   },
-  description:
-    "AiveroTech is a software & AI studio. We build AI chatbots, AI phone receptionists, AI agents and n8n automations that run your business on autopilot, plus the websites and apps they power.",
-  keywords: [
-    "best IT company in Nepal",
-    "best AI company Nepal",
-    "AI tech company Nepal",
-    "top software company Kathmandu",
-    "web development company Nepal",
-    "mobile app development Nepal",
-    "AI development Nepal",
-    "machine learning company Nepal",
-    "SaaS development company",
-    "software development Kathmandu",
-    "Next.js developer Nepal",
-    "cloud DevOps Nepal",
-    "automation software Nepal",
-    "technology partner Nepal",
-    "AiveroTech",
-    "aivero tech",
-    "Nepal tech startup",
-    "AI solutions Nepal",
-    "enterprise software Nepal",
-  ],
+  description: siteDescription,
+  applicationName: "AiveroTech",
   authors: [{ name: "AiveroTech", url: siteUrl }],
   creator: "AiveroTech",
   publisher: "AiveroTech",
@@ -54,30 +34,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: siteUrl,
   },
+  // The share image comes from opengraph-image.tsx.
   openGraph: {
-    title: "AiveroTech — AI-First Technology Partner",
-    description:
-      "We design, build, automate, and scale digital products for startups and enterprises. Web platforms, mobile apps, AI systems, and cloud infrastructure from Kathmandu, Nepal.",
+    title,
+    description: siteDescription,
     url: siteUrl,
     siteName: "AiveroTech",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/logo.png",
-        width: 512,
-        height: 512,
-        alt: "AiveroTech — AI-First Technology Partner",
-      },
-    ],
   },
   twitter: {
-    card: "summary",
-    title: "AiveroTech — AI-First Technology Partner",
-    description:
-      "We design, build, automate, and scale digital products for startups and enterprises.",
-    images: ["/logo.png"],
-    creator: "@aiverotech",
+    card: "summary_large_image",
+    title,
+    description: siteDescription,
   },
   icons: {
     icon: "/favicon.ico",
@@ -94,25 +63,53 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {
-    google: "",
-  },
 };
+
+const organizationId = `${siteUrl}/#organization`;
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "AiveroTech",
-  url: siteUrl,
-  logo: `${siteUrl}/logo.png`,
-  description:
-    "AI-first technology company helping businesses design, build, automate, and scale digital products.",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Kathmandu",
-    addressCountry: "NP",
-  },
-  sameAs: ["https://www.linkedin.com/company/aiverotech/", "https://www.facebook.com/aiverotechnp", "https://www.instagram.com/salongautam/"],
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: "AiveroTech",
+      alternateName: ["Aivero Tech", "aiverotech.com"],
+      url: `${siteUrl}/`,
+      inLanguage: "en",
+      publisher: { "@id": organizationId },
+    },
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: "AiveroTech",
+      alternateName: "Aivero Tech",
+      url: `${siteUrl}/`,
+      logo: `${siteUrl}/logo.png`,
+      description: siteDescription,
+      disambiguatingDescription:
+        "Software and AI automation studio based in Kathmandu, Nepal, at aiverotech.com.",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Kathmandu",
+        addressCountry: "NP",
+      },
+      areaServed: ["United States", "Nepal", "Worldwide"],
+      knowsAbout: [
+        "AI agents",
+        "AI chatbots",
+        "AI phone receptionists",
+        "n8n workflow automation",
+        "Web development",
+        "Mobile app development",
+      ],
+      sameAs: [
+        "https://www.linkedin.com/company/aiverotech/",
+        "https://www.facebook.com/aiverotechnp",
+        "https://www.instagram.com/salongautam/",
+      ],
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -125,7 +122,7 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       </head>
       <body className="min-h-screen bg-background text-foreground">

@@ -2,7 +2,7 @@
 
 # ⚡ AiveroTech
 
-### AI-First Technology Partner — Web, Mobile, AI & Cloud
+### AI Agents & Automation Studio
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.2-black?style=flat-square&logo=next.js)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)](https://react.dev)
@@ -18,7 +18,7 @@
 
 ## Overview
 
-AiveroTech is the official company website for **AiveroTech** — an AI-first technology company that helps startups and enterprises design, build, automate, and scale digital products.
+AiveroTech is the official company website for **AiveroTech** — a software & AI studio that builds AI chatbots, AI phone receptionists, AI agents and n8n automations for businesses, plus the websites and apps they power. Visit [aiverotech.com](https://aiverotech.com).
 
 The site is a high-performance marketing platform built with **Next.js 16**, **React 19**, and **Tailwind CSS v4**, featuring a working contact form, animated sections, and a real case study showcase.
 
