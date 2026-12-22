@@ -1,11 +1,83 @@
 import { NextRequest, NextResponse } from "next/server";
+import { promises as dns } from "node:dns";
+import { normalize, validateContact } from "@/lib/contactValidation";
+
+export const runtime = "nodejs";
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function withTimeout<T>(promise: Promise<T>, ms: number) {
+  return Promise.race([
+    promise,
+    new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), ms)),
+  ]);
+}
+
+async function hasMailRecords(domain: string): Promise<"yes" | "no" | "unknown"> {
+  try {
+    const mx = await withTimeout(dns.resolveMx(domain), 3000);
+    // A "null MX" (exchange ".") means the domain says it takes no mail.
+    return mx.some((r) => r.exchange && r.exchange !== ".") ? "yes" : "no";
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException).code;
+    if (code !== "ENOTFOUND" && code !== "ENODATA") return "unknown";
+  }
+  // No MX record: mail can still go to the domain's own address.
+  try {
+    const a = await withTimeout(dns.resolve4(domain), 3000);
+    return a.length > 0 ? "yes" : "no";
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException).code;
+    return code === "ENOTFOUND" || code === "ENODATA" ? "no" : "unknown";
+  }
+}
+
+/** false only when DNS works and clearly says the domain can't receive mail. */
+async function domainAcceptsMail(domain: string): Promise<boolean> {
+  const result = await hasMailRecords(domain);
+  if (result !== "no") return true;
+  // Make sure DNS itself works before blaming the visitor's address.
+  return (await hasMailRecords("gmail.com")) !== "yes";
+}
 
 export async function POST(req: NextRequest) {
-  const { name, email, message } = await req.json();
-
-  if (!name || !email || !message) {
-    return NextResponse.json({ error: "All fields are required." }, { status: 400 });
+  let body: Record<string, unknown>;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
+
+  // Hidden "website" field: people never fill it, spam bots usually do.
+  if (typeof body.website === "string" && body.website.trim() !== "") {
+    return NextResponse.json({ success: true });
+  }
+
+  const input = normalize(body);
+  const fieldErrors = validateContact(input);
+  if (!fieldErrors.email) {
+    const domain = input.email.split("@")[1];
+    if (!(await domainAcceptsMail(domain))) {
+      fieldErrors.email = `We couldn't find "${domain}". Please check your email address.`;
+    }
+  }
+  if (Object.keys(fieldErrors).length > 0) {
+    return NextResponse.json(
+      { error: "Please fix the highlighted fields.", fieldErrors },
+      { status: 400 },
+    );
+  }
+
+  const name = escapeHtml(input.name);
+  const email = escapeHtml(input.email);
+  const message = escapeHtml(input.message);
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
@@ -21,8 +93,8 @@ export async function POST(req: NextRequest) {
     body: JSON.stringify({
       from: "AiveroTech Contact <onboarding@resend.dev>",
       to: ["salongautam4@gmail.com"],
-      reply_to: email,
-      subject: `New inquiry from ${name} — AiveroTech`,
+      reply_to: input.email,
+      subject: `New inquiry from ${input.name.replace(/[\r\n]+/g, " ")} — AiveroTech`,
       html: `
 <!DOCTYPE html>
 <html lang="en">
