@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { MapPin } from "lucide-react";
-import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { LinkedInIcon, FacebookIcon } from "@/components/ui/BrandIcons";
 
 const footerLinks = {
@@ -16,8 +15,9 @@ const footerLinks = {
     { name: "About & FAQ", href: "/#about" },
     { name: "Contact", href: "/#contact" },
   ],
-  Resources: [
-    { name: "WhatsApp", href: "https://wa.me/9779860428022" },
+  Legal: [
+    { name: "Privacy Policy", href: "/privacy" },
+    { name: "Terms of Service", href: "/terms" },
   ],
 };
 
@@ -82,15 +82,6 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} AiveroTech. All rights reserved.
           </p>
           <div className="flex items-center gap-3">
-            <a
-              href="https://wa.me/9779860428022"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform duration-300 hover:-translate-y-0.5 hover:scale-105"
-            >
-              <WhatsAppIcon size={18} />
-            </a>
             {socials.map((social) => (
               <a
                 key={social.label}
