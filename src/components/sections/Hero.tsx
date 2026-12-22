@@ -51,10 +51,10 @@ export default function Hero() {
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </a>
             <a
-              href="#automation"
+              href="#demo"
               className="inline-flex items-center rounded-full border border-white/25 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-white/5"
             >
-              See an Automation Run
+              Watch a Demo
             </a>
           </div>
         </motion.div>
