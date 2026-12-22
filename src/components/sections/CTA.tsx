@@ -4,6 +4,39 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, CalendarDays, Send, CheckCircle, Loader2, AlertCircle, X, Mail } from "lucide-react";
+import {
+  type ContactErrors,
+  type ContactInput,
+  normalize,
+  suggestDomain,
+  validateContact,
+  validateEmail,
+  validateMessage,
+  validateName,
+} from "@/lib/contactValidation";
+
+const validators: Record<keyof ContactInput, (v: string) => string | undefined> = {
+  name: validateName,
+  email: validateEmail,
+  message: validateMessage,
+};
+
+const inputBase =
+  "w-full rounded-xl bg-white/4 border px-4 py-3 text-sm text-white placeholder-muted/40 outline-none transition-colors";
+
+function fieldClass(error?: string) {
+  return `${inputBase} ${error ? "border-red-400/70 focus:border-red-400" : "border-white/6 focus:border-primary/40"}`;
+}
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} role="alert" className="mt-2 flex items-start gap-1.5 text-xs text-red-400">
+      <AlertCircle size={13} className="mt-px shrink-0" aria-hidden="true" />
+      {message}
+    </p>
+  );
+}
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -73,24 +106,67 @@ export default function CTA() {
   const [errorMsg, setErrorMsg] = useState("");
   const [showDialog, setShowDialog] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [errors, setErrors] = useState<ContactErrors>({});
+  const [touched, setTouched] = useState<Partial<Record<keyof ContactInput, boolean>>>({});
+  const [website, setWebsite] = useState("");
+
+  const updateField = (field: keyof ContactInput, value: string) => {
+    setFormData((d) => ({ ...d, [field]: value }));
+    if (touched[field] || errors[field]) {
+      const v = normalize({ ...formData, [field]: value })[field];
+      setErrors((er) => ({ ...er, [field]: validators[field](v) }));
+    }
+  };
+
+  const blurField = (field: keyof ContactInput) => {
+    setTouched((t) => ({ ...t, [field]: true }));
+    const v = normalize(formData)[field];
+    if (v) setErrors((er) => ({ ...er, [field]: validators[field](v) }));
+  };
+
+  const emailDomain = formData.email.trim().toLowerCase().split("@")[1] ?? "";
+  const emailSuggestion =
+    errors.email && emailDomain ? suggestDomain(emailDomain) : null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("loading");
     setErrorMsg("");
+
+    const clean = normalize(formData);
+    const found = validateContact(clean);
+    setTouched({ name: true, email: true, message: true });
+    setErrors(found);
+    if (Object.keys(found).length > 0) {
+      const first = (["name", "email", "message"] as const).find((f) => found[f]);
+      if (first) document.getElementById(first)?.focus();
+      return;
+    }
+
+    setStatus("loading");
 
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...clean, website }),
       });
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Something went wrong.");
+      if (!res.ok) {
+        if (data.fieldErrors) {
+          setErrors(data.fieldErrors);
+          const first = (["name", "email", "message"] as const).find((f) => data.fieldErrors[f]);
+          if (first) document.getElementById(first)?.focus();
+          setStatus("idle");
+          return;
+        }
+        throw new Error(data.error || "Something went wrong.");
+      }
 
       setStatus("success");
       setFormData({ name: "", email: "", message: "" });
+      setErrors({});
+      setTouched({});
       setShowDialog(true);
       setTimeout(() => setStatus("idle"), 500);
     } catch (err) {
@@ -163,8 +239,21 @@ export default function CTA() {
             >
               <form
                 onSubmit={handleSubmit}
+                noValidate
                 className="rounded-2xl glass-strong p-8 space-y-6"
               >
+                <div aria-hidden="true" className="absolute -left-2500 h-0 w-0 overflow-hidden">
+                  <label htmlFor="website">Website</label>
+                  <input
+                    id="website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-muted mb-2">
                     Name
@@ -173,11 +262,17 @@ export default function CTA() {
                     id="name"
                     type="text"
                     required
+                    autoComplete="name"
+                    maxLength={80}
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full rounded-xl bg-white/4 border border-white/6 px-4 py-3 text-sm text-white placeholder-muted/40 outline-none focus:border-primary/40 transition-colors"
+                    onChange={(e) => updateField("name", e.target.value)}
+                    onBlur={() => blurField("name")}
+                    aria-invalid={!!errors.name}
+                    aria-describedby={errors.name ? "name-error" : undefined}
+                    className={fieldClass(errors.name)}
                     placeholder="Your name"
                   />
+                  <FieldError id="name-error" message={errors.name} />
                 </div>
 
                 <div>
@@ -188,11 +283,31 @@ export default function CTA() {
                     id="email"
                     type="email"
                     required
+                    autoComplete="email"
+                    inputMode="email"
+                    maxLength={254}
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full rounded-xl bg-white/4 border border-white/6 px-4 py-3 text-sm text-white placeholder-muted/40 outline-none focus:border-primary/40 transition-colors"
+                    onChange={(e) => updateField("email", e.target.value)}
+                    onBlur={() => blurField("email")}
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? "email-error" : undefined}
+                    className={fieldClass(errors.email)}
                     placeholder="you@company.com"
                   />
+                  <FieldError id="email-error" message={errors.email} />
+                  {emailSuggestion && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const fixed = `${formData.email.trim().split("@")[0]}@${emailSuggestion}`;
+                        setFormData((d) => ({ ...d, email: fixed }));
+                        setErrors((er) => ({ ...er, email: validateEmail(fixed.toLowerCase()) }));
+                      }}
+                      className="mt-1.5 text-xs font-medium text-primary-light underline underline-offset-2"
+                    >
+                      Yes, use {formData.email.trim().split("@")[0]}@{emailSuggestion}
+                    </button>
+                  )}
                 </div>
 
                 <div>
@@ -203,11 +318,16 @@ export default function CTA() {
                     id="message"
                     rows={4}
                     required
+                    maxLength={5000}
                     value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full rounded-xl bg-white/4 border border-white/6 px-4 py-3 text-sm text-white placeholder-muted/40 outline-none focus:border-primary/40 transition-colors resize-none"
+                    onChange={(e) => updateField("message", e.target.value)}
+                    onBlur={() => blurField("message")}
+                    aria-invalid={!!errors.message}
+                    aria-describedby={errors.message ? "message-error" : undefined}
+                    className={`${fieldClass(errors.message)} resize-none`}
                     placeholder="Tell us about your project..."
                   />
+                  <FieldError id="message-error" message={errors.message} />
                 </div>
 
                 {status === "error" && (
