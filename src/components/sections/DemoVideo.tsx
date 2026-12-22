@@ -2,7 +2,16 @@
 
 import { useRef, useState } from "react";
 import { getImageProps } from "next/image";
-import { Play } from "lucide-react";
+import { CalendarDays, FileSpreadsheet, Globe, Mail, Phone, Play, Users } from "lucide-react";
+
+const yourTools = [
+  { icon: Users, label: "CRM" },
+  { icon: CalendarDays, label: "Calendar" },
+  { icon: Mail, label: "Email" },
+  { icon: FileSpreadsheet, label: "Sheets" },
+  { icon: Phone, label: "Phone line" },
+  { icon: Globe, label: "Website" },
+];
 
 const alt = "Demo video: one day at an online shop, run by AI";
 
@@ -86,6 +95,38 @@ export default function DemoVideo() {
               </span>
             </button>
           )}
+        </div>
+
+        <div className="grid items-center gap-8 rounded-2xl border border-primary/25 bg-linear-to-br from-primary/10 via-background/40 to-background/60 p-7 sm:p-10 md:grid-cols-[1.1fr_1fr]">
+          <div>
+            <h3 className="text-balance text-2xl font-bold leading-tight text-white sm:text-3xl">
+              Worried it won&apos;t connect to your tools?{" "}
+              <span className="text-gradient">Don&apos;t be.</span>
+            </h3>
+            <p className="mt-3 text-base leading-relaxed text-slate-300">
+              We build your own system around the apps you already use, and set it up for you.
+              No new app for your team to learn.
+            </p>
+          </div>
+
+          <div className="relative" aria-label="Your existing tools connected to one system built for you">
+            <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+              {yourTools.map(({ icon: Icon, label }) => (
+                <li
+                  key={label}
+                  className="flex items-center gap-2 rounded-xl border border-white/10 bg-surface/80 px-3 py-2.5 text-sm text-slate-200"
+                >
+                  <Icon size={15} className="shrink-0 text-primary-light" aria-hidden="true" />
+                  {label}
+                </li>
+              ))}
+            </ul>
+            <div className="mx-auto h-6 w-0.5 flow-v text-primary-light" aria-hidden="true" />
+            <div className="mx-auto flex w-fit items-center gap-2.5 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary/25">
+              <span className="h-2 w-2 rounded-full bg-accent-light animate-blink" aria-hidden="true" />
+              Your own system, built by AiveroTech
+            </div>
+          </div>
         </div>
       </div>
     </section>
