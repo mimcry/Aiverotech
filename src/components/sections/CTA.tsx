@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Send, CheckCircle, Loader2, AlertCircle, X, Mail } from "lucide-react";
+import { ArrowRight, CalendarDays, Send, CheckCircle, Loader2, AlertCircle, X, Mail } from "lucide-react";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -127,8 +127,17 @@ export default function CTA() {
               </h2>
               <p className="text-lg text-muted leading-relaxed mb-8 max-w-md">
                 Book a free call. We&apos;ll map one workflow AI can take off your
-                plate, and get back to you within 24 hours.
+                plate. Prefer to write? Send the form and we&apos;ll reply within 24 hours.
               </p>
+
+              <Link
+                href="/book"
+                className="group mb-8 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent"
+              >
+                <CalendarDays size={18} aria-hidden="true" />
+                See Open Times
+                <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
 
               <div className="space-y-4">
                 {[

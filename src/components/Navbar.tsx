@@ -65,7 +65,7 @@ export default function Navbar() {
 
         <div className="hidden md:flex items-center gap-4">
           <Link
-            href="/#contact"
+            href="/book"
             className="relative inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primary to-accent px-5 py-2 text-sm font-medium text-white transition-all duration-300 hover:shadow-lg hover:shadow-primary/25"
           >
             Book a Free Call
@@ -101,7 +101,7 @@ export default function Navbar() {
                 </Link>
               ))}
               <Link
-                href="/#contact"
+                href="/book"
                 onClick={() => setMobileOpen(false)}
                 className="block w-full text-center rounded-full bg-linear-to-r from-primary to-accent px-5 py-3 text-sm font-medium text-white"
               >
