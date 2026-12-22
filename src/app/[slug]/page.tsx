@@ -105,7 +105,7 @@ export default async function SolutionPage({ params }: Props) {
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">{solution.intro}</p>
           <Link
-            href="/#contact"
+            href="/book"
             className="group mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent"
           >
             Book a Free Call
@@ -191,7 +191,7 @@ export default async function SolutionPage({ params }: Props) {
             </p>
           </div>
           <Link
-            href="/#contact"
+            href="/book"
             className="group inline-flex flex-none items-center gap-2 rounded-full bg-white px-7 py-3.5 text-base font-semibold text-background"
           >
             Book a Free Call
