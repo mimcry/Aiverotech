@@ -7,11 +7,11 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { name: "AI Services", href: "#services" },
-  { name: "Automation", href: "#automation" },
-  { name: "Work", href: "#work" },
-  { name: "Process", href: "#process" },
-  { name: "Contact", href: "#contact" },
+  { name: "AI Services", href: "/#services" },
+  { name: "Automation", href: "/#automation" },
+  { name: "Work", href: "/#work" },
+  { name: "How We Work", href: "/how-we-work" },
+  { name: "Contact", href: "/#contact" },
 ];
 
 export default function Navbar() {
@@ -52,24 +52,24 @@ export default function Navbar() {
 
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.name}
               href={link.href}
               className="text-sm text-muted hover:text-white transition-colors duration-300 relative group"
             >
               {link.name}
               <span className="absolute -bottom-1 left-0 w-0 h-px bg-linear-to-r from-primary to-accent group-hover:w-full transition-all duration-300" />
-            </a>
+            </Link>
           ))}
         </div>
 
         <div className="hidden md:flex items-center gap-4">
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="relative inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primary to-accent px-5 py-2 text-sm font-medium text-white transition-all duration-300 hover:shadow-lg hover:shadow-primary/25"
           >
             Book a Free Call
-          </a>
+          </Link>
         </div>
 
         <button
@@ -91,22 +91,22 @@ export default function Navbar() {
           >
             <div className="px-6 py-6 space-y-4">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
                   className="block text-base text-muted hover:text-white transition-colors"
                 >
                   {link.name}
-                </a>
+                </Link>
               ))}
-              <a
-                href="#contact"
+              <Link
+                href="/#contact"
                 onClick={() => setMobileOpen(false)}
                 className="block w-full text-center rounded-full bg-linear-to-r from-primary to-accent px-5 py-3 text-sm font-medium text-white"
               >
                 Book a Free Call
-              </a>
+              </Link>
             </div>
           </motion.div>
         )}

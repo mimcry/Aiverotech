@@ -5,15 +5,15 @@ import InstagramIcon from "@/components/ui/InstagramIcon";
 
 const footerLinks = {
   Services: [
-    { name: "AI Chatbots & Agents", href: "#services" },
-    { name: "AI Phone Receptionists", href: "#services" },
-    { name: "n8n Automation", href: "#automation" },
-    { name: "Web & Mobile Apps", href: "#services" },
+    { name: "AI Chatbots & Agents", href: "/#services" },
+    { name: "AI Phone Receptionists", href: "/#services" },
+    { name: "n8n Automation", href: "/#automation" },
+    { name: "Web & Mobile Apps", href: "/#services" },
   ],
   Company: [
-    { name: "Our Work", href: "#work" },
-    { name: "Process", href: "#process" },
-    { name: "Contact", href: "#contact" },
+    { name: "Our Work", href: "/#work" },
+    { name: "How We Work", href: "/how-we-work" },
+    { name: "Contact", href: "/#contact" },
   ],
   Resources: [
     { name: "WhatsApp", href: "https://wa.me/9779860428022" },
