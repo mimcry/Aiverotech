@@ -13,7 +13,6 @@ import {
   ShieldCheck,
   UserRound,
 } from "lucide-react";
-import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
 export const metadata: Metadata = {
   title: "How We Work",
@@ -407,15 +406,6 @@ export default function HowWeWorkPage() {
               Book a Free Call
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </Link>
-            <a
-              href="https://wa.me/9779860428022"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat with us on WhatsApp"
-              className="inline-flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform hover:scale-105"
-            >
-              <WhatsAppIcon size={28} />
-            </a>
           </div>
         </div>
       </section>

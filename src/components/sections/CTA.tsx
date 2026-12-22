@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Send, CheckCircle, Loader2, AlertCircle, X, Mail } from "lucide-react";
-import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -130,17 +130,6 @@ export default function CTA() {
                 plate, and get back to you within 24 hours.
               </p>
 
-              <a
-                href="https://wa.me/9779860428022"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Chat with us on WhatsApp"
-                title="Chat with us on WhatsApp"
-                className="animate-ring mb-8 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform hover:scale-105"
-              >
-                <WhatsAppIcon size={34} />
-              </a>
-
               <div className="space-y-4">
                 {[
                   "Free automation consultation",
@@ -234,6 +223,13 @@ export default function CTA() {
                     </>
                   )}
                 </button>
+                <p className="text-center text-xs text-muted">
+                  We only use your details to reply to you. See our{" "}
+                  <Link href="/privacy" className="underline underline-offset-2 hover:text-primary-light">
+                    Privacy Policy
+                  </Link>
+                  .
+                </p>
               </form>
             </motion.div>
           </div>
