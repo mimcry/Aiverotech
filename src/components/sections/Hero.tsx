@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import TrustBar from "@/components/sections/TrustBar";
 import { ArrowRight, Check, FileText, Cpu, Database, MessageCircle } from "lucide-react";
 
 const flow = [
@@ -12,13 +13,13 @@ const flow = [
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-dot-grid">
+    <section id="top" className="relative flex min-h-svh flex-col overflow-hidden bg-dot-grid">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-48 -right-32 h-160 w-160 rounded-full bg-accent opacity-30 blur-[120px]"
       />
 
-      <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-14 px-6 pt-36 pb-24 lg:flex-row lg:px-8">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center gap-10 px-6 pt-24 pb-6 lg:flex-row lg:gap-14 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -30,18 +31,18 @@ export default function Hero() {
             Software &amp; AI studio
           </span>
 
-          <h1 className="mt-7 text-4xl font-bold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-7xl">
+          <h1 className="mt-5 text-4xl font-bold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl">
             AI agents and automations that{" "}
             <span className="text-primary-light">run your business on autopilot</span>
           </h1>
 
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-300">
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-300">
             We build AI chatbots, AI phone receptionists, AI agents and n8n workflows that answer
             customers, follow up on leads and move data between your apps, plus the websites
             and mobile apps they power.
           </p>
 
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3">
             <a
               href="#contact"
               className="group animate-ring inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-accent"
@@ -95,6 +96,9 @@ export default function Hero() {
             ))}
           </div>
         </motion.div>
+      </div>
+      <div className="relative">
+        <TrustBar />
       </div>
     </section>
   );
