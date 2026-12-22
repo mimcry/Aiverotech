@@ -400,7 +400,7 @@ export default function HowWeWorkPage() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Link
-              href="/#contact"
+              href="/book"
               className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-base font-semibold text-background"
             >
               Book a Free Call
