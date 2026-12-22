@@ -106,7 +106,6 @@ const jsonLd = {
       sameAs: [
         "https://www.linkedin.com/company/aiverotech/",
         "https://www.facebook.com/aiverotechnp",
-        "https://www.instagram.com/salongautam/",
       ],
     },
   ],
