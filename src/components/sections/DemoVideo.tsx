@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { getImageProps } from "next/image";
 import { Play } from "lucide-react";
 
-const alt = "Demo of an AI receptionist answering a clinic's phone at 9:40 PM";
+const alt = "Demo video: one day at an online shop, run by AI";
 
 export default function DemoVideo() {
   const video = useRef<HTMLVideoElement>(null);
@@ -13,7 +13,7 @@ export default function DemoVideo() {
   const {
     props: { srcSet: wide },
   } = getImageProps({
-    src: "/demo/ai-receptionist-poster.jpg",
+    src: "/demo/one-day-run-by-ai-poster.jpg",
     alt,
     width: 1920,
     height: 1080,
@@ -22,7 +22,7 @@ export default function DemoVideo() {
   const {
     props: { srcSet: tall, ...img },
   } = getImageProps({
-    src: "/demo/ai-receptionist-poster-mobile.jpg",
+    src: "/demo/one-day-run-by-ai-poster-mobile.jpg",
     alt,
     width: 1080,
     height: 1350,
@@ -42,12 +42,12 @@ export default function DemoVideo() {
           <span className="text-sm font-bold uppercase tracking-[0.08em] text-primary-light">
             Watch a demo
           </span>
-          <h2 className="mt-3 text-4xl font-bold leading-tight text-white sm:text-[42px]">
-            Hear an AI agent take a call and book it
+          <h2 className="mt-3 text-balance text-4xl font-bold leading-tight text-white sm:text-[42px]">
+            See a whole business day run by AI
           </h2>
           <p className="mt-3.5 text-base leading-relaxed text-slate-300">
-            A clinic is closed for the night when a patient calls. This example shows what the AI
-            says, and what it does in the background while it talks.
+            An example online shop, from the first WhatsApp message to the evening report. AI handles the
+            messages, calls, stock, invoices, deliveries and supplier emails.
           </p>
         </div>
 
@@ -61,8 +61,8 @@ export default function DemoVideo() {
             tabIndex={started ? 0 : -1}
             aria-label={alt}
           >
-            <source media="(min-width: 768px)" src="/demo/ai-receptionist.mp4" type="video/mp4" />
-            <source src="/demo/ai-receptionist-mobile.mp4" type="video/mp4" />
+            <source media="(min-width: 768px)" src="/demo/one-day-run-by-ai.mp4" type="video/mp4" />
+            <source src="/demo/one-day-run-by-ai-mobile.mp4" type="video/mp4" />
           </video>
 
           {!started && (
