@@ -1,26 +1,31 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { MessageSquare, PhoneCall, Workflow, MonitorSmartphone } from "lucide-react";
+import { ArrowRight, MessageSquare, PhoneCall, Workflow, MonitorSmartphone } from "lucide-react";
 
 const services = [
   {
     icon: MessageSquare,
+    href: "/ai-chatbots",
     title: "AI chatbots & agents",
     body: "Assistants for your website and WhatsApp that answer questions, take bookings and capture leads around the clock.",
   },
   {
     icon: PhoneCall,
+    href: "/ai-phone-receptionist",
     title: "AI phone receptionists",
     body: "An AI voice that picks up every call, answers questions, books meetings and sends your team a summary.",
   },
   {
     icon: Workflow,
+    href: "/n8n-automation",
     title: "n8n workflow automation",
     body: "Connect your CRM, email, sheets, payments and WhatsApp so repetitive work runs by itself.",
   },
   {
     icon: MonitorSmartphone,
+    href: "/web-mobile-apps",
     title: "AI-ready web & mobile apps",
     body: "Next.js websites and React Native apps built with AI and automation wired in from day one.",
   },
@@ -54,9 +59,28 @@ export default function Services() {
               </div>
               <h3 className="text-[21px] font-bold">{s.title}</h3>
               <p className="text-[15px] leading-relaxed text-slate-600">{s.body}</p>
+              <Link
+                href={s.href}
+                aria-label={`Learn more about ${s.title}`}
+                className="mt-auto inline-flex items-center gap-1.5 pt-1 text-[15px] font-semibold text-primary hover:text-primary-dark"
+              >
+                Learn more
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
             </motion.div>
           ))}
         </div>
+
+        <p className="mt-8 text-[15px] text-slate-600">
+          By industry:{" "}
+          <Link href="/ai-booking-for-limo-companies" className="font-semibold text-primary hover:text-primary-dark">
+            limo companies
+          </Link>{" "}
+          and{" "}
+          <Link href="/ai-receptionist-for-clinics" className="font-semibold text-primary hover:text-primary-dark">
+            clinics
+          </Link>
+        </p>
       </div>
     </section>
   );
