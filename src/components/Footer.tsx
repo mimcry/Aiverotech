@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { MapPin } from "lucide-react";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
-import { LinkedInIcon, FacebookIcon, InstagramIcon } from "@/components/ui/BrandIcons";
+import { LinkedInIcon, FacebookIcon } from "@/components/ui/BrandIcons";
 
 const footerLinks = {
   Services: [
@@ -24,7 +24,6 @@ const footerLinks = {
 const socials = [
   { icon: LinkedInIcon, href: "https://www.linkedin.com/company/aiverotech/", label: "LinkedIn", bg: "bg-[#0A66C2]" },
   { icon: FacebookIcon, href: "https://www.facebook.com/aiverotechnp", label: "Facebook", bg: "bg-[#1877F2]" },
-  { icon: InstagramIcon, href: "https://www.instagram.com/salongautam/", label: "Instagram", bg: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285AEB_90%)]" },
 ];
 
 export default function Footer() {
