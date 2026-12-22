@@ -113,7 +113,7 @@ const jsonLd = {
     addressLocality: "Kathmandu",
     addressCountry: "NP",
   },
-  sameAs: [],
+  sameAs: ["https://www.facebook.com/aiverotechnp"],
 };
 
 export default function RootLayout({

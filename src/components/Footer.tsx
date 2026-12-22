@@ -21,7 +21,7 @@ const footerLinks = {
 
 const socials = [
   { icon: Link2, href: "https://www.linkedin.com/in/salon-gautam-3633b1248/", label: "LinkedIn" },
-  { icon: Globe, href: "https://www.facebook.com/saalon.gautam", label: "Facebook" },
+  { icon: Globe, href: "https://www.facebook.com/aiverotechnp", label: "Facebook" },
   { icon: GitBranch, href: "https://github.com/mimcry", label: "GitHub" },
 ];
 
