@@ -20,6 +20,10 @@ const sections: LegalSection[] = [
             <strong>Contact form.</strong> Your name, your email address and the message you write.
           </li>
           <li>
+            <strong>Call booking.</strong> Your name, your email address, the time you pick, your
+            time zone and any notes you add.
+          </li>
+          <li>
             <strong>Emails and calls.</strong> Anything you share with us when we talk about a
             project.
           </li>
@@ -64,7 +68,12 @@ const sections: LegalSection[] = [
             <strong>Resend</strong> delivers contact form messages to our inbox.
           </li>
           <li>
-            <strong>Google</strong> (Gmail) is where those messages are stored.
+            <strong>Cal.com</strong> runs the calendar on our booking page. It stores your booking
+            details, sends the confirmation email and adds the call to our calendar. It may set
+            its own cookies to make booking work.
+          </li>
+          <li>
+            <strong>Google</strong> stores those messages in Gmail and booked calls in our calendar.
           </li>
         </ul>
         <p>
