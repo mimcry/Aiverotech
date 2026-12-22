@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { Globe, Link2, GitBranch, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
-import InstagramIcon from "@/components/ui/InstagramIcon";
+import { LinkedInIcon, FacebookIcon, GitHubIcon, InstagramIcon } from "@/components/ui/BrandIcons";
 
 const footerLinks = {
   Services: [
@@ -22,10 +22,10 @@ const footerLinks = {
 };
 
 const socials = [
-  { icon: Link2, href: "https://www.linkedin.com/company/aiverotech/", label: "LinkedIn" },
-  { icon: Globe, href: "https://www.facebook.com/aiverotechnp", label: "Facebook" },
-  { icon: InstagramIcon, href: "https://www.instagram.com/salongautam/", label: "Instagram" },
-  { icon: GitBranch, href: "https://github.com/mimcry", label: "GitHub" },
+  { icon: LinkedInIcon, href: "https://www.linkedin.com/company/aiverotech/", label: "LinkedIn", bg: "bg-[#0A66C2]" },
+  { icon: FacebookIcon, href: "https://www.facebook.com/aiverotechnp", label: "Facebook", bg: "bg-[#1877F2]" },
+  { icon: InstagramIcon, href: "https://www.instagram.com/salongautam/", label: "Instagram", bg: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285AEB_90%)]" },
+  { icon: GitHubIcon, href: "https://github.com/mimcry", label: "GitHub", bg: "bg-[#24292F] ring-1 ring-white/25" },
 ];
 
 export default function Footer() {
@@ -83,13 +83,13 @@ export default function Footer() {
           <p className="text-xs text-muted">
             &copy; {new Date().getFullYear()} AiveroTech. All rights reserved.
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <a
               href="https://wa.me/9779860428022"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
-              className="text-muted hover:text-[#25D366] transition-colors duration-300"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform duration-300 hover:-translate-y-0.5 hover:scale-105"
             >
               <WhatsAppIcon size={18} />
             </a>
@@ -97,10 +97,12 @@ export default function Footer() {
               <a
                 key={social.label}
                 href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={social.label}
-                className="text-muted hover:text-white transition-colors duration-300"
+                className={`flex h-9 w-9 items-center justify-center rounded-full text-white transition-transform duration-300 hover:-translate-y-0.5 hover:scale-105 ${social.bg}`}
               >
-                <social.icon size={18} />
+                <social.icon size={17} />
               </a>
             ))}
           </div>
