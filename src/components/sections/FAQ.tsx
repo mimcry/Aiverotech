@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     q: "How do I get started with AiveroTech?",
-    a: "Send the contact form on this page or message us on WhatsApp. We reply within 24 hours and use a free call to map one workflow AI can take off your plate.",
+    a: "Send the contact form on this page. We reply within 24 hours and use a free call to map one workflow AI can take off your plate.",
   },
 ];
 

@@ -116,7 +116,7 @@ export const solutions: Solution[] = [
     faqs: [
       { q: "What is n8n?", a: "n8n is a workflow automation tool. It connects apps with simple rules: when one thing happens, do the next. It works with common business apps and with any service that has an API." },
       { q: "Why n8n instead of Zapier or Make?", a: "n8n can run on your own server, handles complex workflows well and lets us add custom code. If you already use Zapier or Make and it suits you, we'll say so." },
-      { q: "Who owns the workflows?", a: "You do. We hand over full access and show your team how the workflows run and how to change them." },
+      { q: "Who owns the workflows?", a: "Your project agreement sets that out in writing before we start. You get full access either way, and we show your team how the workflows run and how to change them." },
       { q: "What happens if a workflow fails?", a: "Your team gets an alert, and each run is logged, so you can see what happened and run it again." },
     ],
     related: ["ai-chatbots", "web-mobile-apps", "ai-booking-for-limo-companies"],
