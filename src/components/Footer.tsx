@@ -5,10 +5,14 @@ import { LinkedInIcon, FacebookIcon } from "@/components/ui/BrandIcons";
 
 const footerLinks = {
   Services: [
-    { name: "AI Chatbots & Agents", href: "/#services" },
-    { name: "AI Phone Receptionists", href: "/#services" },
-    { name: "n8n Automation", href: "/#automation" },
-    { name: "Web & Mobile Apps", href: "/#services" },
+    { name: "AI Chatbots & Agents", href: "/ai-chatbots" },
+    { name: "AI Phone Receptionists", href: "/ai-phone-receptionist" },
+    { name: "n8n Automation", href: "/n8n-automation" },
+    { name: "Web & Mobile Apps", href: "/web-mobile-apps" },
+  ],
+  Industries: [
+    { name: "Limo Companies", href: "/ai-booking-for-limo-companies" },
+    { name: "Clinics", href: "/ai-receptionist-for-clinics" },
   ],
   Company: [
     { name: "Our Work", href: "/#work" },
