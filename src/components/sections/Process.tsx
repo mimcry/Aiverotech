@@ -1,6 +1,9 @@
 "use client";
 
+import Link from "next/link";
+
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
 const steps = [
   { num: "01", title: "Map your workflow", body: "A free call to find the repetitive tasks that cost you the most time." },
@@ -34,6 +37,13 @@ export default function Process() {
           </motion.li>
         ))}
       </ol>
+      <Link
+        href="/how-we-work"
+        className="group mt-10 inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:border-primary-light hover:text-primary-light"
+      >
+        See exactly how we work
+        <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+      </Link>
     </section>
   );
 }
