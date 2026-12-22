@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Globe, Link2, GitBranch, MapPin } from "lucide-react";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
+import InstagramIcon from "@/components/ui/InstagramIcon";
 
 const footerLinks = {
   Services: [
@@ -22,6 +23,7 @@ const footerLinks = {
 const socials = [
   { icon: Link2, href: "https://www.linkedin.com/in/salon-gautam-3633b1248/", label: "LinkedIn" },
   { icon: Globe, href: "https://www.facebook.com/aiverotechnp", label: "Facebook" },
+  { icon: InstagramIcon, href: "https://www.instagram.com/salongautam/", label: "Instagram" },
   { icon: GitBranch, href: "https://github.com/mimcry", label: "GitHub" },
 ];
 
