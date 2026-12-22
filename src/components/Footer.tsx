@@ -4,10 +4,14 @@ import { LinkedInIcon, FacebookIcon } from "@/components/ui/BrandIcons";
 
 const footerLinks = {
   Services: [
-    { name: "AI Chatbots & Agents", href: "/#services" },
-    { name: "AI Phone Receptionists", href: "/#services" },
-    { name: "n8n Automation", href: "/#automation" },
-    { name: "Web & Mobile Apps", href: "/#services" },
+    { name: "AI Chatbots & Agents", href: "/ai-chatbots" },
+    { name: "AI Phone Receptionists", href: "/ai-phone-receptionist" },
+    { name: "n8n Automation", href: "/n8n-automation" },
+    { name: "Web & Mobile Apps", href: "/web-mobile-apps" },
+  ],
+  Industries: [
+    { name: "Limo Companies", href: "/ai-booking-for-limo-companies" },
+    { name: "Clinics", href: "/ai-receptionist-for-clinics" },
   ],
   Company: [
     { name: "Our Work", href: "/#work" },
@@ -30,8 +34,8 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/6 bg-background">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
-          <div className="col-span-2 lg:col-span-2">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-6">
+          <div className="col-span-2 md:col-span-4 lg:col-span-2">
             <div className="flex flex-row items-center gap-2.5 mb-5">
               <Image
                 src="/logo.svg"
