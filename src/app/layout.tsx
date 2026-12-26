@@ -88,7 +88,7 @@ const jsonLd = {
       logo: `${siteUrl}/logo.png`,
       description: siteDescription,
       disambiguatingDescription:
-        "Software and AI automation studio based in Kathmandu, Nepal, at aiverotech.com.",
+        "Software and AI automation studio based in Kathmandu, Nepal, at aiverotech.com. Not connected to Aivero AS, a 3D vision company in Norway.",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Kathmandu",

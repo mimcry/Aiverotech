@@ -26,6 +26,10 @@ const faqs = [
     q: "How do I get started with AiveroTech?",
     a: "Book a free call at a time that suits you, or send the contact form on this page and we reply within 24 hours. We use the call to map one workflow AI can take off your plate.",
   },
+  {
+    q: "Is AiveroTech the same company as Aivero?",
+    a: "No. AiveroTech is a software and AI studio in Kathmandu, Nepal, and our website is aiverotech.com. Aivero AS is a separate company from Norway that works on 3D vision and uses the name @aiverotech on some social accounts.",
+  },
 ];
 
 const jsonLd = {
