@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -145,6 +146,7 @@ type Case = {
   pitch: string;
   steps?: string[];
   link?: { href: string; label: string };
+  caseStudy?: string;
   visual: ReactNode;
 };
 
@@ -192,6 +194,7 @@ const cases: Case[] = [
     pitch:
       "Customers book and pay online, drivers get jobs in their own app, and the owner runs it all from one dashboard.",
     link: { href: "https://www.nychiluxlimo.com", label: "Visit nychiluxlimo.com" },
+    caseStudy: "/case-studies/hilux-limo",
     visual: <HiluxCard />,
   },
 ];
@@ -234,6 +237,14 @@ export default function FeaturedWork() {
                   ))}
                 </ol>
               )}
+              {c.caseStudy && (
+                <Link
+                  href={c.caseStudy}
+                  className="self-start text-[15px] font-semibold text-primary hover:text-primary-dark"
+                >
+                  Read the case study
+                </Link>
+              )}
               {c.link && (
                 <a
                   href={c.link.href}
@@ -249,6 +260,13 @@ export default function FeaturedWork() {
             <div className="flex-[1.35] min-w-0">{c.visual}</div>
           </motion.article>
         ))}
+
+        <Link
+          href="/case-studies"
+          className="self-start rounded-full border border-primary px-6 py-3 text-base font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
+        >
+          See our case studies
+        </Link>
       </div>
     </section>
   );
